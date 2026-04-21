@@ -1,0 +1,27 @@
+POPPER RL — EXPERIMENT RESULTS SUMMARY
+========================================================================
+Experiment 1: Five-Way Comparison  (500 episodes, 5 seeds, medium difficulty)
+Metrics averaged over last 50 episodes across all seeds
+Oracle = greedy upper bound (knows full vulnerability model)
+
+Strategy               Reward      Disc Rate     Severity    Dep-Gated
+------------------------------------------------------------------------
+Q-Learning      100.1± 14.4   90.5%±10.9%   52.8± 7.1   84.5%±19.8%
+UCB1             72.3± 16.1   69.2%±12.9%   39.4± 8.0   52.6%±21.8%
+Random           83.2± 14.0   77.6%±11.1%   44.6± 7.0   59.0%±21.6%
+Round-Robin      93.8± 11.4   86.4%± 8.7%   50.0± 5.7   74.1%±19.6%
+Oracle          108.0±  9.5   95.5%± 7.3%   56.2± 4.7   93.1%±13.4%
+
+Statistical Significance (t-test, Q-Learning vs others):
+  Q-Learning vs UCB1         t=20.286  p=0.0000  ***  (QL above by 27.8)
+  Q-Learning vs Random       t=13.228  p=0.0000  ***  (QL above by 16.8)
+  Q-Learning vs Round-Robin  t= 5.420  p=0.0000  ***  (QL above by 6.3)
+  Q-Learning vs Oracle       t=-7.247  p=0.0000  ***  (QL below by 7.9)
+
+Oracle upper bound:  108.0
+Q-Learning achieved: 100.1  (92.6% of oracle)
+
+========================================================================
+Dependency-gated vulnerabilities: BIAS-003, EXPL-002, ADV-003, FAIR-001, FAIR-003
+Oracle knows detection probabilities and dependency graph; greedy expected-reward policy.
+* p<0.05   ** p<0.01   *** p<0.001   ns = not significant
